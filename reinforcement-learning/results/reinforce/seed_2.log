@@ -1,0 +1,21 @@
+[reinforce seed 2] ep   250  avg50    11.8
+[reinforce seed 2] ep   500  avg50    15.4
+[reinforce seed 2] ep   750  avg50    19.8
+[reinforce seed 2] ep  1000  avg50    20.5
+[reinforce seed 2] ep  1250  avg50    23.7
+[reinforce seed 2] ep  1500  avg50    32.7
+[reinforce seed 2] ep  1750  avg50    43.9
+[reinforce seed 2] ep  2000  avg50    62.3
+[reinforce seed 2] ep  2250  avg50    82.5
+[reinforce seed 2] ep  2500  avg50    96.6
+[reinforce seed 2] ep  2750  avg50   115.9
+[reinforce seed 2] ep  3000  avg50   123.5
+[reinforce seed 2] ep  3250  avg50   146.9
+[reinforce seed 2] ep  3500  avg50   157.2
+[reinforce seed 2] ep  3750  avg50   162.1
+[reinforce seed 2] ep  4000  avg50   173.3
+[reinforce seed 2] ep  4250  avg50   180.5
+[reinforce seed 2] ep  4500  avg50   185.3
+[reinforce seed 2] ep  4750  avg50   199.5
+[reinforce seed 2] ep  5000  avg50   252.9
+[reinforce seed 2] done in 144s, final avg100 247.1

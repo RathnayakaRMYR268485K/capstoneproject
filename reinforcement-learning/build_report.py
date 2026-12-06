@@ -12,14 +12,25 @@ from reportlab.platypus import (Image, Paragraph, SimpleDocTemplate, Spacer,
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(HERE, "figures")
-S = json.load(open(os.path.join(FIG, "summary.json")))
+S = json.load(open(os.path.join(FIG, "summary.json"), encoding="utf-8"))
+
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.fonts import addMapping
+
+_F = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
+for name, fn in [("TNR", "times.ttf"), ("TNR-B", "timesbd.ttf"),
+                 ("TNR-I", "timesi.ttf"), ("TNR-BI", "timesbi.ttf")]:
+    pdfmetrics.registerFont(TTFont(name, os.path.join(_F, fn)))
+addMapping("TNR", 0, 0, "TNR"); addMapping("TNR", 1, 0, "TNR-B")
+addMapping("TNR", 0, 1, "TNR-I"); addMapping("TNR", 1, 1, "TNR-BI")
 
 ss = getSampleStyleSheet()
-body = ParagraphStyle("b", parent=ss["BodyText"], fontName="Times-Roman", fontSize=10.5,
+body = ParagraphStyle("b", parent=ss["BodyText"], fontName="TNR", fontSize=10.5,
                       leading=13.4, alignment=TA_JUSTIFY, spaceAfter=5)
-h1 = ParagraphStyle("h1", parent=ss["Heading2"], fontName="Times-Bold", fontSize=12.5,
+h1 = ParagraphStyle("h1", parent=ss["Heading2"], fontName="TNR-B", fontSize=12.5,
                     spaceBefore=7, spaceAfter=3)
-title = ParagraphStyle("t", parent=ss["Title"], fontName="Times-Bold", fontSize=16, spaceAfter=2)
+title = ParagraphStyle("t", parent=ss["Title"], fontName="TNR-B", fontSize=16, spaceAfter=2)
 sub = ParagraphStyle("s", parent=body, alignment=TA_CENTER, fontSize=10, textColor=colors.HexColor("#52514e"))
 cap = ParagraphStyle("c", parent=body, fontSize=9, leading=11, alignment=TA_JUSTIFY,
                      textColor=colors.HexColor("#333333"))
@@ -45,7 +56,7 @@ def fmt_eps(lst):
 
 
 R, B, A = S["reinforce"], S["baseline"], S["a3c"]
-TEXT = json.load(open(os.path.join(HERE, "report_text.json")))
+TEXT = json.load(open(os.path.join(HERE, "report_text.json"), encoding="utf-8"))
 
 story = [
     P("Policy-Gradient Methods on the MuJoCo Inverted Pendulum", title),
@@ -89,13 +100,13 @@ story += [P("3. Results", h1),
           Spacer(1, 4),
           KeepTogether([fig("comparison.png", 14.0),
                         P("<b>Figure 2.</b> Mean reward across the five seeds for the three "
-                          "methods (50-episode moving average); shaded band = ±1 standard "
+                          "methods (50-episode moving average); shaded band = \u00b11 standard "
                           "deviation across seeds.", cap)])]
 
 rows = [["", "REINFORCE", "+ baseline", "A3C"],
-        ["Mean reward, last 500 ep.", *[f"{d['last500_mean']:.0f} ± {d['last500_std_across_seeds']:.0f}" for d in (R, B, A)]],
+        ["Mean reward, last 500 ep.", *[f"{d['last500_mean']:.0f} \u00b1 {d['last500_std_across_seeds']:.0f}" for d in (R, B, A)]],
         ["Mean reward, all 5000 ep.", *[f"{d['auc_mean']:.0f}" for d in (R, B, A)]],
-        ["Episodes until avg. ≥ 500", *[fmt_eps(d["episodes_to_avg500"]) for d in (R, B, A)]],
+        ["Episodes until avg. \u2265 500", *[fmt_eps(d["episodes_to_avg500"]) for d in (R, B, A)]],
         ["% of last 500 ep. at 1000", *[f"{100*d['frac_last500_at_1000']:.0f}%" for d in (R, B, A)]],
         ["Env. steps / seed (M)", *[f"{sum(d['total_env_steps_per_seed'])/5e6:.2f}" for d in (R, B, A)]],
         ["Wall time / seed (min)", *[f"{sum(d['runtime_s'])/5/60:.1f}" for d in (R, B, A)]]]
@@ -108,8 +119,8 @@ t2.setStyle(TableStyle([
     ("TOPPADDING", (0, 0), (-1, -1), 1.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
 ]))
 story += [Spacer(1, 4),
-          KeepTogether([P("<b>Table 2.</b> Summary over the five seeds (mean ± std across "
-                          "seeds). \"Episodes until avg. ≥ 500\" uses the 50-episode moving "
+          KeepTogether([P("<b>Table 2.</b> Summary over the five seeds (mean \u00b1 std across "
+                          "seeds). \"Episodes until avg. \u2265 500\" uses the 50-episode moving "
                           "average and is averaged over the seeds that reached it.", cap), t2]),
           P("4. Discussion", h1)]
 story += [P(p) for p in TEXT["discussion"]]

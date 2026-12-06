@@ -1,0 +1,21 @@
+[baseline seed 8] ep   250  avg50    10.5
+[baseline seed 8] ep   500  avg50    11.4
+[baseline seed 8] ep   750  avg50    20.4
+[baseline seed 8] ep  1000  avg50    27.6
+[baseline seed 8] ep  1250  avg50    52.0
+[baseline seed 8] ep  1500  avg50    81.2
+[baseline seed 8] ep  1750  avg50   112.2
+[baseline seed 8] ep  2000  avg50   136.2
+[baseline seed 8] ep  2250  avg50   164.0
+[baseline seed 8] ep  2500  avg50   263.6
+[baseline seed 8] ep  2750  avg50   626.6
+[baseline seed 8] ep  3000  avg50   928.6
+[baseline seed 8] ep  3250  avg50   980.0
+[baseline seed 8] ep  3500  avg50   984.6
+[baseline seed 8] ep  3750  avg50   980.8
+[baseline seed 8] ep  4000  avg50  1000.0
+[baseline seed 8] ep  4250  avg50   973.1
+[baseline seed 8] ep  4500  avg50   992.5
+[baseline seed 8] ep  4750  avg50  1000.0
+[baseline seed 8] ep  5000  avg50  1000.0
+[baseline seed 8] done in 1056s, final avg100 1000.0
