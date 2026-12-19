@@ -168,7 +168,7 @@ def write_script():
     t, lines = 0.0, [f"# Demonstration video script - {TITLE}", "",
                      "Milestone 3 final demonstration. The video `Milestone3_Demo.mp4` is generated from "
                      "`scenes.py` by `make_video.py`; the narration below is what is said in each scene. "
-                     "To record in your own voice, read each scene, save it as `build/audio/NN.wav` and run "
+                     "To record in your own voice, run `python docs/demo/record_voice.py` (it shows each scene, records it and rebuilds the video), or save each scene as `build/audio/NN.wav` and run "
                      "`python docs/demo/make_video.py --keep-audio`.", "",
                      f"* Code and system: {REPO}", f"* Final report: `{REPORT}`", f"* Milestone 2 demo video: {M2_VIDEO}", ""]
     for i, sc in enumerate(SCENES, 1):
