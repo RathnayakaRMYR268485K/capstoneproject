@@ -4,3 +4,5 @@ __pycache__/
 .Rhistory
 data/raw/weather_cache/
 docs/demo/build/
+docs/demo/my_voice/*
+!docs/demo/my_voice/README.md

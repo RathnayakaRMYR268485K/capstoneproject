@@ -5,6 +5,8 @@
 
 Narration uses the Windows speech synthesiser (System.Speech) as a placeholder voice; to use your own voice,
 record one WAV per scene as docs/demo/build/audio/NN.wav and run with --keep-audio.
+Your own voice: put one recording per scene in docs/demo/my_voice/ named by scene number (01.m4a, 02.mp3,
+09.wav, ...; most audio formats work) and run with --keep-audio; those scenes use your recording.
 Video encoding uses the ffmpeg binary bundled with imageio-ffmpeg (pip install imageio-ffmpeg)."""
 import subprocess, sys, wave
 from pathlib import Path
@@ -116,6 +118,20 @@ def tts(text, out):
     subprocess.run(["powershell.exe", "-NoProfile", "-Command", ps], check=True)
 
 
+MYVOICE = HERE / "my_voice"
+AUDIO_EXT = {".wav", ".m4a", ".mp3", ".aac", ".ogg", ".opus", ".flac", ".wma", ".webm", ".mp4", ".amr", ".3gp"}
+
+
+def import_voice(src, wav):
+    """Convert a recording (phone voice memo, WhatsApp note, ...) to 44.1 kHz mono WAV: silence trimmed at both
+    ends, loudness evened out between scenes."""
+    trim = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.2,areverse,"
+            "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.3,areverse,"
+            "highpass=f=80,loudnorm=I=-18:TP=-1.5:LRA=11")
+    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(src), "-vn", "-af", trim, "-ac", "1", "-ar", "44100",
+                    "-c:a", "pcm_s16le", str(wav)], check=True)
+
+
 def wav_seconds(p):
     with wave.open(str(p)) as w:
         return w.getnframes() / w.getframerate()
@@ -126,7 +142,11 @@ def main(keep_audio=False):
     segs = []
     for i, sc in enumerate(SCENES, 1):
         wav = AUD / f"{i:02d}.wav"
-        if not (keep_audio and wav.exists()):
+        mine = sorted(p for p in MYVOICE.glob(f"{i:02d}.*") if p.suffix.lower() in AUDIO_EXT)
+        if mine:                                  # your own recording for this scene, any common format
+            import_voice(mine[0], wav)
+            print(f"scene {i:2d}: using your recording {mine[0].name}", flush=True)
+        elif not (keep_audio and wav.exists()):
             tts(sc["say"], wav)
         dur = wav_seconds(wav) + 1.0          # 0.4 s lead-in + 0.6 s tail
         frames = []
