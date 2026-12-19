@@ -1,0 +1,88 @@
+Data 2007-01..2025-11, 25 districts, weather=yes
+Tuning GBM on validation ...
+    h= 1 done
+    h= 3 done
+    h= 6 done
+    h=12 done
+    h= 1 done
+    h= 3 done
+    h= 6 done
+    h=12 done
+    h= 1 done
+    h= 3 done
+    h= 6 done
+    h=12 done
+    h= 1 done
+    h= 3 done
+    h= 6 done
+    h=12 done
+ config  learning_rate  max_leaf_nodes  max_iter  min_samples_leaf  l2_regularization  val_MAE  val_MAE_log
+      0           0.03              15       300                20                1.0   96.008        0.970
+      1           0.03              31       300                20                1.0   96.336        0.973
+      2           0.10              15       300                20                1.0  101.984        0.995
+      3           0.10              31       300                20                1.0  101.183        1.003
+Fitting SARIMA ...
+Back-test: validation
+    h= 1 done
+    h= 3 done
+    h= 6 done
+    h=12 done
+Back-test: test
+    h= 1 done
+    h= 3 done
+    h= 6 done
+    h=12 done
+Selected on validation: sarima
+model               gbm_full  gbm_weather  rf_48m  rf_full  rf_weather  sarima  seasonal_naive
+split      horizon                                                                            
+test       1            73.1         76.0    81.6     72.6        72.4    71.3           133.0
+           3            96.3         93.8   115.9     98.1        95.4    94.4           133.0
+           6            99.0        101.0   126.9    103.8       104.6   102.0           133.0
+           12           97.4         97.5   145.1    106.2       105.8   113.0           133.0
+validation 1            54.1         51.1    54.3     51.9        49.6    50.3           164.5
+           3            90.2         86.3   105.9     87.1        84.8    78.6           164.5
+           6           108.0        109.6   137.6    104.7       102.4    90.0           164.5
+           12          131.7        125.3   143.9    120.5       118.3    95.5           164.5
+      model         versus  horizon    level  n_months  mean_loss_diff  dm_stat  p_value
+     sarima seasonal_naive        1 district        36       -1544.461   -4.716    0.000
+     sarima seasonal_naive        1 national        36       -1377.007   -3.707    0.001
+     sarima seasonal_naive        3 district        36        -965.454   -1.838    0.075
+     sarima seasonal_naive        3 national        36        -835.348   -1.451    0.156
+     sarima seasonal_naive        6 district        36        -774.860   -1.456    0.154
+     sarima seasonal_naive        6 national        36        -531.842   -1.069    0.292
+     sarima seasonal_naive       12 district        36        -499.756   -0.704    0.486
+     sarima seasonal_naive       12 national        36        -193.003   -0.263    0.794
+    rf_full         rf_48m        1 district        36        -226.501   -2.159    0.038
+    rf_full         rf_48m        1 national        36        -265.150   -1.729    0.093
+    rf_full         rf_48m        3 district        36        -444.104   -2.296    0.028
+    rf_full         rf_48m        3 national        36        -450.907   -2.361    0.024
+    rf_full         rf_48m        6 district        36        -578.374   -2.595    0.014
+    rf_full         rf_48m        6 national        36        -368.654   -0.992    0.328
+    rf_full         rf_48m       12 district        36        -972.439  -11.781    0.000
+    rf_full         rf_48m       12 national        36        -604.920   -1.042    0.304
+ rf_weather        rf_full        1 district        36          -4.994   -0.138    0.891
+ rf_weather        rf_full        1 national        36          -5.914   -0.102    0.919
+ rf_weather        rf_full        3 district        36         -67.601   -0.548    0.587
+ rf_weather        rf_full        3 national        36         -32.075   -0.173    0.864
+ rf_weather        rf_full        6 district        36          21.565    0.309    0.759
+ rf_weather        rf_full        6 national        36         -10.580   -0.080    0.936
+ rf_weather        rf_full       12 district        36          -9.251   -0.141    0.889
+ rf_weather        rf_full       12 national        36         130.896    1.658    0.106
+gbm_weather       gbm_full        1 district        36          72.618    1.820    0.077
+gbm_weather       gbm_full        1 national        36          79.803    1.321    0.195
+gbm_weather       gbm_full        3 district        36         -63.702   -0.644    0.524
+gbm_weather       gbm_full        3 national        36           2.163    0.017    0.986
+gbm_weather       gbm_full        6 district        36          50.890    0.423    0.675
+gbm_weather       gbm_full        6 national        36         -89.201   -0.500    0.620
+gbm_weather       gbm_full       12 district        36           2.209    0.017    0.986
+gbm_weather       gbm_full       12 national        36          -5.856   -0.059    0.953
+ horizon    level  coverage_80pct  mean_width
+       1 district           0.877     298.228
+       1 national           0.861    5045.735
+       3 district           0.877     372.696
+       3 national           0.750    5194.682
+       6 district           0.911     408.237
+       6 national           0.750    5256.737
+      12 district           0.877     335.317
+      12 national           0.583    3985.660
+Done in 31.4 min

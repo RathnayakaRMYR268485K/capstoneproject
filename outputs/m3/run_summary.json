@@ -1,0 +1,41 @@
+{
+  "selected_model": "sarima",
+  "best_ml_on_validation": "rf_weather",
+  "gbm_params": {
+    "learning_rate": 0.03,
+    "max_leaf_nodes": 15,
+    "max_iter": 300,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+  },
+  "rf_params": {
+    "n_estimators": 200,
+    "min_samples_leaf": 2,
+    "max_features": 0.6
+  },
+  "models": [
+    "seasonal_naive",
+    "sarima",
+    "rf_48m",
+    "rf_full",
+    "gbm_full",
+    "rf_weather",
+    "gbm_weather"
+  ],
+  "posthoc": {
+    "ensemble_mean": [
+      "sarima",
+      "rf_full",
+      "gbm_full"
+    ]
+  },
+  "validation": [
+    "2019-12-01",
+    "2022-11-01"
+  ],
+  "test": [
+    "2022-12-01",
+    "2025-11-01"
+  ],
+  "experiment_runtime_minutes": 31.4
+}
