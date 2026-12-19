@@ -18,7 +18,7 @@ def shot(pg, name, wait=3500):
 
 
 def tab(pg, name):
-    pg.get_by_role("tab", name=name).click()
+    pg.get_by_role("tab", name=name, exact=True).click()
     pg.wait_for_timeout(1500)
 
 
@@ -83,4 +83,30 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500)
     pg.get_by_text("national", exact=True).click()
     shot(pg, "14_eval_test_national")
+
+    # 2026 Forecast / Predictions tab
+    pg.reload(); pg.get_by_role("tab", name="Risk map").wait_for(timeout=60000); pg.wait_for_timeout(5000)
+    tab(pg, "2026 Forecast / Predictions")
+    shot(pg, "15_2026_national_top", 5000)
+    scroll(pg, 550)
+    shot(pg, "16_2026_national_year", 2500)
+    scroll(pg, -3000)
+    pick(pg, "District (or national)", "Colombo")
+    pg.wait_for_timeout(3000)
+    scroll(pg, 550)
+    shot(pg, "17_2026_colombo_year", 3000)
+    scroll(pg, -3000)
+    pg.get_by_text("Single month", exact=True).click()
+    pg.wait_for_timeout(1500)
+    pg.get_by_role("slider").last.focus()
+    for _ in range(6):                      # January -> July 2026
+        pg.keyboard.press("ArrowRight")
+    pg.wait_for_timeout(3000)
+    scroll(pg, 550)
+    shot(pg, "18_2026_july_ranking", 3000)
+    scroll(pg, -3000)
+    pg.get_by_text("Scenario settings", exact=False).click()
+    pg.wait_for_timeout(1000)
+    pg.get_by_text("High (upper 80% bound)", exact=True).click()
+    shot(pg, "19_2026_high_scenario", 4000)
     browser.close()

@@ -102,6 +102,23 @@ SCENES = [
              "falls below it at twelve months. Switching to the validation split shows that SARIMA was best there, "
              "which is why it was selected."),
 
+    dict(name="Dashboard: 2026 predictions", rubric="End-to-end pipeline / system completeness",
+         frames=[("dash", D + "15_2026_national_top.png", "2026 Forecast / Predictions - national, January"),
+                 ("dash", D + "16_2026_national_year.png", "2026 - national, full year"),
+                 ("dash", D + "17_2026_colombo_year.png", "2026 - Colombo, full year"),
+                 ("dash", D + "18_2026_july_ranking.png", "2026 - July hotspot ranking"),
+                 ("dash", D + "19_2026_high_scenario.png", "2026 - high scenario")],
+         say="The new 2026 Forecast and Predictions tab gives the month-by-month outlook for January to December 2026. "
+             "For the selected district or the whole country and the selected month, it shows the predicted cases, a "
+             "low, moderate or high risk level based on incidence per hundred thousand, and the difference from the "
+             "2021 to 2025 average for the same month. The full-year view plots the 2026 predictions with their eighty "
+             "percent interval against that average; here, Colombo is high risk in the first months of the year. The "
+             "single-month view ranks every district as a hotspot, here for July 2026. A scenario panel shows the high "
+             "or low end of the interval, or a stated what-if adjustment, with a clear warning. Weather sliders are not "
+             "offered, because the model does not use future weather. Electoral divisions inherit their district's "
+             "level, since cases are only published by district. Nationally, the model expects about thirty three "
+             "thousand cases in 2026, below recent years, but it cannot foresee an epidemic."),
+
     dict(name="Evaluation protocol", rubric="Evaluation, analysis and interpretation",
          frames=[("card", "How the models were evaluated", [
              "Expanding-window back-test: every model refit at every forecast origin; no future data",
@@ -167,10 +184,26 @@ SCENES = [
              "The final report is itself generated from the pipeline outputs, so every number in it can be rebuilt. "
              "The reproducibility checklist is in Appendix A of the report and in the repository."),
 
+    dict(name="Future work", rubric="Reflection on limitations, trade-offs and professional judgment",
+         frames=[("card", "Future work and future enhancements", [
+             "Combine SARIMA and gradient boosting; confirm on months after November 2025",
+             "Leading indicators of epidemics: serotype and entomological surveillance",
+             "MOH-area or division-level data, so the 160 divisions get their own forecasts",
+             "Mobile app (future phase): background geofencing checks the predicted risk of the area the user enters "
+             "and sends a push alert in a High-risk hotspot",
+             "Location checked on the device only, opt-in; not part of the current web dashboard"])],
+         say="Section twelve of the report sets out future work: combining SARIMA and gradient boosting, adding leading "
+             "indicators such as serotype surveillance, and obtaining data below district level. It also describes a "
+             "planned enhancement: a mobile application powered by the same predictive engine. Using background "
+             "geofencing, the app will check the predicted risk of the area a user enters and send a push notification "
+             "when they enter a high-risk dengue hotspot. Location is checked on the phone and never uploaded. This "
+             "feature is intentionally excluded from the current web dashboard and is scoped for future mobile "
+             "development."),
+
     dict(name="Conclusion", rubric="Report quality, communication and professionalism",
          frames=[("end", None, None)],
          say="To conclude: one-month-ahead forecasts are about twice as accurate as the seasonal-naive rule, the full "
              "history is essential for longer horizons, weather adds little at this resolution, and no model predicts "
-             "the size of an epidemic. The code, the final report and the Milestone 2 demonstration are linked on "
-             "screen. Thank you for watching."),
+             "the size of an epidemic. The dashboard now adds a 2026 outlook with risk levels for every district. The "
+             "code, the final report and the Milestone 2 demonstration are linked on screen. Thank you for watching."),
 ]

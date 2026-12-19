@@ -70,7 +70,15 @@ Milestone 3 final demonstration. The video `Milestone3_Demo.mp4` is generated fr
 
 > The new model evaluation tab compares every model with the seasonal-naive baseline, which forecasts the same month last year. Above zero means better than the baseline. On the test split, every model trained on the full history beats the baseline at every horizon; only the Milestone 2 configuration, in red, falls below it at twelve months. Switching to the validation split shows that SARIMA was best there, which is why it was selected.
 
-## 9. Evaluation protocol  (4:10)
+## 9. Dashboard: 2026 predictions  (4:10)
+
+*Rubric criterion:* End-to-end pipeline / system completeness
+
+*On screen:* Dashboard: 2026 Forecast / Predictions - national, January; Dashboard: 2026 - national, full year; Dashboard: 2026 - Colombo, full year; Dashboard: 2026 - July hotspot ranking; Dashboard: 2026 - high scenario
+
+> The new 2026 Forecast and Predictions tab gives the month-by-month outlook for January to December 2026. For the selected district or the whole country and the selected month, it shows the predicted cases, a low, moderate or high risk level based on incidence per hundred thousand, and the difference from the 2021 to 2025 average for the same month. The full-year view plots the 2026 predictions with their eighty percent interval against that average; here, Colombo is high risk in the first months of the year. The single-month view ranks every district as a hotspot, here for July 2026. A scenario panel shows the high or low end of the interval, or a stated what-if adjustment, with a clear warning. Weather sliders are not offered, because the model does not use future weather. Electoral divisions inherit their district's level, since cases are only published by district. Nationally, the model expects about thirty three thousand cases in 2026, below recent years, but it cannot foresee an epidemic.
+
+## 10. Evaluation protocol  (5:20)
 
 *Rubric criterion:* Evaluation, analysis and interpretation
 
@@ -78,7 +86,7 @@ Milestone 3 final demonstration. The video `Milestone3_Demo.mp4` is generated fr
 
 > All results come from an expanding-window back-test, where each model is refitted at every forecast origin using only data available at that time. Gradient-boosting tuning, model selection and interval calibration all used the validation targets from December 2019 to November 2022. The test targets, December 2022 to November 2025, were used only to report results. Differences between models are checked with Diebold-Mariano tests.
 
-## 10. Main results  (4:42)
+## 11. Main results  (5:52)
 
 *Rubric criterion:* Baseline, improvements and comparative analysis
 
@@ -86,7 +94,7 @@ Milestone 3 final demonstration. The video `Milestone3_Demo.mp4` is generated fr
 
 > On the test split, SARIMA cut district-level error by forty six percent one month ahead, from a hundred and thirty three to seventy one cases per district per month, and the gain is highly significant. Skill falls with horizon to between fifteen and twenty seven percent at twelve months, and those longer-horizon gains are not statistically significant. Training on the full history was the clearest improvement: twelve-month error fell from a hundred and forty five to a hundred and six cases, and the difference is significant at every horizon. Note also that the ranking changed between splits. SARIMA was best on validation, but gradient boosting was significantly better than SARIMA at twelve months on test.
 
-## 11. Error analysis  (5:28)
+## 12. Error analysis  (6:38)
 
 *Rubric criterion:* Evaluation, analysis and interpretation
 
@@ -94,7 +102,7 @@ Milestone 3 final demonstration. The video `Milestone3_Demo.mp4` is generated fr
 
 > The national back-test shows why the baseline loses: it repeats last year's epidemic, while the models follow the current level. It also shows their main weakness: six months ahead, no model anticipated the 2023 to 2024 peak, and in epidemic months all models under-forecast. One month ahead, SARIMA beat the baseline in all twenty five districts. The eighty percent intervals covered eighty eight to ninety one percent of district outcomes, but only fifty eight percent nationally at twelve months. Adding weather made no significant difference.
 
-## 12. Limitations and trade-offs  (6:06)
+## 13. Limitations and trade-offs  (7:16)
 
 *Rubric criterion:* Reflection on limitations, trade-offs and professional judgment
 
@@ -102,7 +110,7 @@ Milestone 3 final demonstration. The video `Milestone3_Demo.mp4` is generated fr
 
 > Section ten of the report reflects on the limitations. The analysis is at district level, because cases are not published for the hundred and sixty electoral divisions in the original proposal. The data are suspected, notified cases, and reporting changed over time. The validation and test periods are each only thirty six months, which limits the power of the tests. Most importantly, no model foresees the size of an epidemic, so the system should be used as a one-month early warning and a seasonal outlook. I also chose depth over breadth, and a simple file-based design over a database. Finally, an average of SARIMA and the two tree models did best on test, but because I defined it after seeing the test results, it is reported as future work rather than as the result.
 
-## 13. Reproducibility  (6:59)
+## 14. Reproducibility  (8:09)
 
 *Rubric criterion:* Reproducibility and technical transparency
 
@@ -110,12 +118,20 @@ Milestone 3 final demonstration. The video `Milestone3_Demo.mp4` is generated fr
 
 > Everything is reproducible. Package versions are pinned, one script runs the whole pipeline in about thirty five minutes on a laptop, the random seed is fixed, and the splits are defined in one config file. The final report is itself generated from the pipeline outputs, so every number in it can be rebuilt. The reproducibility checklist is in Appendix A of the report and in the repository.
 
-## 14. Conclusion  (7:25)
+## 15. Future work  (8:35)
+
+*Rubric criterion:* Reflection on limitations, trade-offs and professional judgment
+
+*On screen:* Slide: Future work and future enhancements
+
+> Section twelve of the report sets out future work: combining SARIMA and gradient boosting, adding leading indicators such as serotype surveillance, and obtaining data below district level. It also describes a planned enhancement: a mobile application powered by the same predictive engine. Using background geofencing, the app will check the predicted risk of the area a user enters and send a push notification when they enter a high-risk dengue hotspot. Location is checked on the phone and never uploaded. This feature is intentionally excluded from the current web dashboard and is scoped for future mobile development.
+
+## 16. Conclusion  (9:15)
 
 *Rubric criterion:* Report quality, communication and professionalism
 
 *On screen:* Closing slide with links
 
-> To conclude: one-month-ahead forecasts are about twice as accurate as the seasonal-naive rule, the full history is essential for longer horizons, weather adds little at this resolution, and no model predicts the size of an epidemic. The code, the final report and the Milestone 2 demonstration are linked on screen. Thank you for watching.
+> To conclude: one-month-ahead forecasts are about twice as accurate as the seasonal-naive rule, the full history is essential for longer horizons, weather adds little at this resolution, and no model predicts the size of an epidemic. The dashboard now adds a 2026 outlook with risk levels for every district. The code, the final report and the Milestone 2 demonstration are linked on screen. Thank you for watching.
 
-Total length: about 7 min 48 s.
+Total length: about 9 min 43 s.

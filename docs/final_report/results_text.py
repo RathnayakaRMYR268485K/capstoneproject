@@ -258,13 +258,32 @@ def results(r, c):
     # 8.8 current forecast
     fc = c["fc"]
     nat = fc[fc.district == "NATIONAL"].sort_values("horizon")
-    r.h2("8.8 Current forecast")
-    r.p(f"The production forecast uses {NAME[sel]}, refit on all data to November 2025, with intervals calibrated on "
-        f"the validation and test residuals together (Table {r.tab_no + 1}). District forecasts are on the dashboard.")
-    r.table(["Horizon", "Target month", "Forecast", "80% interval"],
-            [[f"{int(x.horizon)} month{'s' if x.horizon > 1 else ''}", x.target_month.strftime("%B %Y"), n0(x.forecast),
-              f"{n0(x.lower80)} - {n0(x.upper80)}"] for x in nat.itertuples()],
-            "National forecast from November 2025 (sum of district forecasts).", col_widths_cm=[3, 4, 3, 4])
+    r.h2("8.8 Outlook for 2026")
+    f26, meta = c["f26"], c["f26meta"]
+    cut = meta["risk_thresholds_incidence_per_100k"]
+    n26 = f26[f26.district == "NATIONAL"].sort_values("target_month")
+    y26 = f26[(f26.target_month.dt.year == 2026) & (f26.district != "NATIONAL")]
+    tot, hist_tot = n26[n26.target_month.dt.year == 2026].forecast.sum(), n26[n26.target_month.dt.year == 2026].hist_avg_same_month.sum()
+    hi = y26[y26.risk_level == "High"]
+    hi_d = hi.district.value_counts()
+    r.p(f"The production forecast uses {NAME[sel]}, refit on all data to November 2025, and forecasts every month to "
+        "December 2026 (`src/forecast_2026.py`). The 80% intervals use the validation and test residuals, interpolated "
+        "between the evaluated horizons. Each district-month is given a risk level by comparing its predicted incidence "
+        "with all district-months of December 2021 - November 2025: **Low** below the median "
+        f"({cut['moderate_from']:.1f} cases per 100,000 per month), **Moderate** up to the 80th percentile "
+        f"({cut['high_from']:.1f}), **High** above it. Table {r.tab_no + 1} gives the national outlook.")
+    r.table(["Month", "Forecast", "80% interval", "2021-25 average", "Difference"],
+            [[x.target_month.strftime("%b %Y"), n0(x.forecast), f"{n0(x.lower80)} - {n0(x.upper80)}",
+              n0(x.hist_avg_same_month), f"{x.change_vs_hist_pct:+.0f}%"] for x in n26.itertuples()],
+            "National outlook, December 2025 - December 2026 (sum of district forecasts), against the mean of the same "
+            "calendar month in December 2021 - November 2025.", col_widths_cm=[2.6, 2.4, 3.4, 3.2, 2.6], font_pt=8.5)
+    r.p(f"The model expects about {n0(tot)} cases in 2026, {abs(tot / hist_tot - 1) * 100:.0f}% below the 2021-2025 "
+        "average for the same months, with the usual peaks in January and June-July. Of the 300 district-months, "
+        f"{len(hi)} are High risk, mostly in {', '.join(hi_d.index[:3])}. This outlook should be read with the "
+        "results above: the model follows recent levels and has never anticipated an epidemic (Section 8.6), so a "
+        "below-average forecast means that no epidemic is visible in the data to November 2025, not that one will not "
+        "happen. The wide intervals, especially from mid-2026, and the scenario panel on the dashboard make this "
+        "explicit to users.")
 
 
 # ---------------------------------------------------------------------------- 9 discussion
@@ -346,18 +365,65 @@ def limitations(r, c):
 # ---------------------------------------------------------------------------- 11 conclusion
 def conclusion(r, c):
     sel = c["summ"]["selected_model"]
-    r.h1("11. Conclusion and future work", new_page=False)
+    r.h1("11. Conclusion", new_page=False)
     r.p("This project built an end-to-end, reproducible system for dengue surveillance and forecasting in Sri Lanka: "
         "data collection from public sources, cleaning and quality checks, exploratory analysis, district risk tiers, "
         "a forecasting experiment with a strict validation/test protocol, and an interactive dashboard. Across seven "
         "candidate forecasters, the main findings are that one-month-ahead forecasts are about twice as accurate as the "
         "seasonal-naive rule, that training on the full 19-year history is essential for longer horizons, that lagged "
         "weather adds little at this resolution, and that no model foresees the size of an epidemic.")
-    r.p("Future work, in order of expected value: (1) combine SARIMA and gradient boosting (or choose per horizon) and "
-        "confirm the benefit on months after November 2025; (2) add information that leads epidemics, such as serotype "
-        "and entomological surveillance; (3) obtain MOH-area counts to move below district level; (4) re-test weather at "
-        "finer resolution, with station data or area-averaged rainfall; (5) move to a database and scheduled refresh, "
-        "and evaluate the dashboard with district health officers.")
+
+
+# ---------------------------------------------------------------------------- 12 future work
+def future_work(r, c):
+    r.h1("12. Future work and future enhancements", new_page=False)
+    r.p("The results and limitations point to two kinds of further work: improving the predictive engine, and "
+        "delivering its outputs to the public, not only to health officers.")
+    r.h2("12.1 Improving the predictive engine")
+    r.bullets([
+        "**Combine models.** Combine SARIMA and gradient boosting, or choose the model per horizon, and confirm the "
+        "benefit of the post-hoc ensemble (Section 8.5) on months after November 2025.",
+        "**Leading indicators of epidemics.** Add serotype and entomological surveillance, which change before "
+        "case counts do; none of the current models can foresee the size of an epidemic.",
+        "**Finer spatial resolution.** Obtain MOH-area or division-level counts, so that risk can be forecast below "
+        "the district and the 160 electoral divisions can carry their own predictions.",
+        "**Better weather inputs.** Re-test weather with station data or area-averaged rainfall, and with weather "
+        "forecasts for the target month, which would also make weather-based scenarios meaningful.",
+        "**Operations and users.** Move to a database with a scheduled monthly refresh and a forecast API, and evaluate "
+        "the dashboard with district health officers."])
+    r.h2("12.2 Real-time location-based dengue risk alerts (mobile application)")
+    r.p("In a future phase, the predictive engine will power a dedicated mobile application that warns people when "
+        "they enter an area with a high predicted dengue risk. When a user travels through or enters a geographic area, "
+        "the app will use background geolocation with geofencing to check that area's predicted risk level and will "
+        "automatically send a push notification if the user is entering a high-risk dengue hotspot zone.")
+    r.p("**Proposed design.**")
+    r.bullets([
+        "**Risk service.** The monthly pipeline publishes, through a small API, each area's predicted risk level "
+        "(Low / Moderate / High), its 80% interval and the month it applies to, with the area boundaries. At first the "
+        "areas are the 25 districts; MOH areas or divisions are added when data at that level is available "
+        "(Section 12.1).",
+        "**Geofences on the device.** The app downloads the risk map when it changes (monthly) and registers geofences "
+        "around the High-risk areas through the operating system's region-monitoring services (Android geofencing, "
+        "iOS region monitoring). The operating system wakes the app only when a boundary is crossed, which keeps "
+        "battery use low; because iOS limits how many regions an app can monitor at once, the app registers the "
+        "High-risk areas nearest to the user and refreshes them as the user moves.",
+        "**Alert.** On entering a High-risk area the app sends a local push notification, for example: 'You are "
+        "entering a high dengue-risk area this month. Use repellent and remove standing water.' It links to "
+        "prevention advice and to the area's forecast, and repeats at most once per area per day so users are not "
+        "flooded with alerts.",
+        "**Privacy by design.** Location is checked on the device against the downloaded risk map and is never sent to "
+        "a server or stored. Background location is opt-in, with a clear explanation and an easy way to turn it off, "
+        "in line with the app-store rules for background location and with Sri Lanka's Personal Data Protection Act "
+        "(No. 9 of 2022).",
+        "**Responsible messaging.** The alert states that the risk level is a forecast with uncertainty, uses the same "
+        "risk definition as the dashboard, and is reviewed with the Epidemiology Unit before release, so that it "
+        "informs prevention without causing alarm or stigmatising an area.",
+        "**Evaluation.** A pilot in one or two districts would measure alert accuracy (alerts in months that turned out "
+        "high), how often users disable alerts, battery impact and users' understanding of the messages."])
+    r.p("**Scope.** This feature is intentionally excluded from the current web dashboard. The dashboard is a "
+        "decision-support tool for planners and evaluators and has no access to the user's location; real-time, "
+        "location-based alerting needs a native mobile application, background location permissions and "
+        "push-notification infrastructure, so it is scoped for future mobile application development.")
 
 
 # ---------------------------------------------------------------------------- references
@@ -434,7 +500,7 @@ def appendix_reproducibility(r, c):
         ["3. Model and training", "", ""],
         ["Hyperparameters", "Yes", "Appendix B; tuning grid and results in `outputs/m3/gbm_tuning_validation.csv`. "
                                    "Not applicable: batch size and epochs (no neural networks)"],
-        ["Architecture", "Yes", "Section 6.2-6.4 and Appendix B (SARIMA orders, tree ensemble settings, features)"],
+        ["Architecture", "Yes", "Section 6.2-6.4 and Appendix B (SARIMA orders, tree ensemble settings, features); 2026 outlook: `src/forecast_2026.py`"],
     ]
     t = r.table(["Item", "Done", "Where / detail"], rows, "Reproducibility checklist.", col_widths_cm=[4, 1.4, 10.8], font_pt=8.5)
     r.h2("How to reproduce every number in this report")

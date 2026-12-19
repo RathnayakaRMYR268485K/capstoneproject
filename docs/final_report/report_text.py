@@ -5,7 +5,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Pt, RGBColor
 
 from results_text import (abstract, results, discussion, limitations, conclusion,  # noqa: F401
-                          references, appendix_reproducibility, appendix_config)
+                          future_work, references, appendix_reproducibility, appendix_config)
 
 NAME = {"seasonal_naive": "Seasonal naive", "sarima": "SARIMA", "rf_48m": "RF, 48-month window",
         "rf_full": "RF, full history", "gbm_full": "GBM, full history", "rf_weather": "RF + weather",
@@ -99,7 +99,7 @@ def introduction(r, c):
     r.p("Section 2 reviews background and related work. Sections 3 and 4 describe the data and preprocessing, and "
         "Section 5 the exploratory analysis and risk clusters. Section 6 sets out the forecasting methods and the "
         "evaluation protocol, and Section 7 the system architecture and dashboard. Section 8 reports the results, "
-        "Section 9 discusses them, and Section 10 reflects on limitations and trade-offs. Section 11 concludes. "
+        "Section 9 discusses them, and Section 10 reflects on limitations and trade-offs. Section 11 concludes, and Section 12 sets out future work, including a planned mobile alert app. "
         "Appendix A is the reproducibility checklist and Appendix B lists every configuration value.")
 
 
@@ -380,18 +380,33 @@ def system(r, c):
         ["Delivery", "Interactive dashboard", "`app.py` (Streamlit + Plotly)"]],
         "Implementation of each layer.", col_widths_cm=[2.6, 6.6, 7.0], font_pt=8.5)
     r.h2("7.1 Dashboard")
-    r.p("The Streamlit dashboard has five tabs. **Risk map**: districts coloured by incidence or cases for any month in "
+    r.p("The Streamlit dashboard has six tabs. **Risk map**: districts coloured by incidence or cases for any month in "
         "the surveillance window, with a district selector showing its cases, incidence and number of polling divisions. "
         "**Trends**: monthly series for the country or any district. **Clusters**: the six risk tiers on a map with "
         "their profile features. **Forecast**: observed series plus the 1/3/6/12-month forecasts of the selected model "
         "with 80% intervals. **Model evaluation** (new in Milestone 3): skill against the baseline by horizon, for the "
         "validation or test split and the district or national level, so users can see how far ahead the forecasts "
-        "deserve trust.")
+        "deserve trust. **2026 Forecast / Predictions** (new): the month-by-month outlook for January - December 2026 "
+        "(Section 8.8). Users choose a district or the whole country, a month or the full-year view, and see the "
+        "predicted cases with the 80% interval, a Low / Moderate / High risk level, and the difference from the "
+        "2021-2025 average for the same calendar month. A risk map and a district hotspot ranking show every district "
+        "for the chosen month (Figure {}).".format(r.fig_no + 3))
     r.figure(c["figs"] / "dashboard_riskmap.jpg", "Dashboard, risk-map tab (November 2025, Colombo selected, incidence "
              "per 100,000). Dots are the 160 polling divisions at indicative positions. Boundaries: geoBoundaries (CC BY 4.0).",
              width_cm=15)
     r.figure(c["figs"] / "dashboard_evaluation.jpg", "Dashboard, model-evaluation tab (test split, district level): skill "
              "against the seasonal-naive baseline by horizon, and MAE per model.", width_cm=15)
+    r.figure(c["figs"] / "dashboard_2026.png", "Dashboard, 2026 Forecast / Predictions tab (Colombo, full-year view): "
+             "predicted monthly cases with the 80% interval, markers coloured by risk level, against the 2021-2025 "
+             "average for the same month; left, the predicted risk level of every district for January 2026.", width_cm=15)
+    r.p("The 2026 tab also has a scenario panel for demonstrations. Its high and low scenarios are the model's own 80% "
+        "interval bounds, and a what-if slider scales the predictions by a stated percentage (for example 200% for an "
+        "epidemic year such as 2017), with a warning whenever a scenario is shown instead of the central forecast. "
+        "Weather sliders were deliberately not added: the selected model does not use weather, and even the "
+        "weather-informed models use only weather observed before the forecast origin, so changing future rainfall "
+        "would not change any model's forecast, and the experiment found no significant gain from weather (Section 8.4). "
+        "Because cases are published only by district, the 160 electoral (polling) divisions inherit their district's "
+        "risk level; division-level forecasts would need division-level case data.")
     r.h2("7.2 Design decisions")
     r.bullets([
         "**Files instead of a database.** At 25 districts x 227 months the data fits in memory; CSV keeps the pipeline "
@@ -417,6 +432,7 @@ def write_all(r, c):
     discussion(r, c)
     limitations(r, c)
     conclusion(r, c)
+    future_work(r, c)
     references(r, c)
     appendix_reproducibility(r, c)
     appendix_config(r, c)

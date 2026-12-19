@@ -31,6 +31,8 @@ ctx = dict(
     regime=pd.read_csv(M3 / "regime_errors_test.csv"),
     imp=pd.read_csv(M3 / "feature_importance.csv"),
     fc=pd.read_csv(OUT / "forecasts.csv", parse_dates=["target_month"]),
+    f26=pd.read_csv(OUT / "forecast_2026.csv", parse_dates=["target_month"]),
+    f26meta=json.load(open(OUT / "forecast_2026_meta.json")),
     yearly=pd.read_csv(M3 / "eda_yearly_full.csv"),
     wcorr=pd.read_csv(M3 / "eda_weather_lag_corr.csv"),
     clusters=pd.read_csv(OUT / "district_clusters.csv"),
