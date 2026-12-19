@@ -1,36 +1,51 @@
 # Dengue Surveillance, Geospatial Risk Analysis & Predictive Dashboard - Sri Lanka
-Capstone (268485K, R. M. Y. R. Rathnayaka) - **Milestone 2: Technical Checkpoint**
+Capstone CS5998 (268485K, R. M. Y. R. Rathnayaka) - **Milestone 3: Final Submission**
+
+* Final report: `docs/final_report/Final_Report_Dengue_Forecasting_Sri_Lanka.pdf` (Word source alongside)
+* Reproducibility checklist: `docs/Reproducibility_Checklist.md` (also Appendix A of the report)
+* Milestone 2 report and demo video: `docs/Milestone2_*`, `docs/video/`
 
 ## Quick start
 ```bash
-pip install -r requirements.txt
-# 1. Collect data (needs internet + R) - exports ~20 years of weekly district-level cases
-Rscript scripts/01_export_dengue_csv.R          # -> data/raw/srilanka_weekly_dengue.csv (no Java needed)
-# 2. Run pipeline: preprocess -> EDA -> K-means -> baseline vs improved forecasting
-sh run_all.sh          # Windows: run_all.bat
+pip install -r requirements.txt          # Python 3.14; exact versions pinned
+# 1. Dengue cases (needs internet + R) - ~20 years of weekly district-level cases
+Rscript scripts/01_export_dengue_csv.R    # -> data/raw/srilanka_weekly_dengue.csv (already in the repo)
+# 2. Full pipeline: preprocess -> weather -> EDA -> K-means -> forecasting experiment (~45 min)
+sh run_all.sh                             # Windows: run_all.bat
 # 3. Dashboard
 streamlit run app.py
 ```
-The pipeline automatically keeps the **latest 48 complete months** available in the raw file.
+Both raw inputs are committed (`data/raw/`), so step 1 and the weather download are optional:
+`src/fetch_weather.py` reuses `data/raw/weather_daily_district.csv` unless run with `--force`.
+
+## What Milestone 3 adds
+* **Full history:** forecasting now trains on Jan 2007 - Nov 2025 (227 months) instead of the last 48 months.
+  The 48-month window is kept for the surveillance views (EDA, clustering, dashboard map).
+* **More candidate models:** per-district SARIMA and histogram gradient boosting alongside the
+  seasonal-naive baseline and the Milestone 2 Random Forest.
+* **Weather predictors:** lagged monthly rainfall, temperature and humidity per district (Open-Meteo / ERA5),
+  tested as an ablation (with vs without).
+* **Proper evaluation protocol:** chronological validation split (targets Dec 2019 - Nov 2022) for tuning,
+  model selection and interval calibration; untouched test split (Dec 2022 - Nov 2025) reported once;
+  Diebold-Mariano significance tests; per-district and outbreak-period error analysis; permutation importance.
 
 ## Layout
 | Path | Purpose |
 |---|---|
-| `scripts/01_export_dengue_csv.R` | Data collection (Epidemiology Unit WER data via `denguedatahub`) |
-| `src/preprocess.py` | Cleaning, name standardisation, de-dup, weekly->monthly, quality report |
-| `src/eda.py` | EDA figures + summary tables |
-| `src/clustering.py` | K-means (elbow + silhouette) |
-| `src/forecast.py` | Seasonal-naive baseline, Random Forest (improved), optional SARIMA, rolling-origin back-test, 80% intervals |
-| `src/geo.py` | District boundaries + 160 polling-division points (indicative positions) |
-| `src/dashboard_mockup.py` | Static dashboard mock-up -> `outputs/figures/08_dashboard_mockup.png` |
-| `data/geo/lka_districts_geoboundaries.geojson` | District boundaries (geoBoundaries LKA ADM2, CC BY 4.0) |
-| `app.py` | Streamlit dashboard (district risk map with selection + polling divisions, trends, clusters, forecasts) |
-| `docs/architecture.{png,svg,dot}` | System architecture diagram |
-| `docs/Milestone2_Report.md`, `docs/demo_video_script.md` | Report skeleton and 6-minute demo script |
+| `scripts/01_export_dengue_csv.R` | Dengue data collection (Epidemiology Unit WER data via `denguedatahub`) |
+| `src/config.py` | Paths, districts, seeds, horizons, split dates |
+| `src/preprocess.py` | Cleaning, name standardisation, weekly->monthly, full-history + 48-month outputs, quality report |
+| `src/fetch_weather.py` | Open-Meteo daily weather per district -> monthly rainfall / temperature / humidity |
+| `src/eda.py`, `src/eda_longterm.py` | EDA of the 48-month window and of the full 2007-2025 history (incl. weather lag correlation) |
+| `src/clustering.py` | K-means district risk tiers (elbow + silhouette) |
+| `src/forecast.py` | Milestone 3 forecasting experiment (all models, tuning, back-tests, tests, intervals, final forecasts) |
+| `src/geo.py`, `src/dashboard_mockup.py` | District boundaries, indicative polling-division points, static mock-up |
+| `app.py` | Streamlit dashboard: risk map, trends, clusters, forecasts, model evaluation |
+| `outputs/m3/` | Milestone 3 results (metrics, back-test predictions, DM tests, coverage, importance, run summary) |
+| `docs/final_report/` | Final report (.docx + .pdf) and the scripts that build its figures and document |
 
-## Known limitations (state these in your report)
-* Public data is **district level (25 districts)**, not 160 electoral divisions. See report section 2.
-* Population = 2012 Census, entered from memory: verify against DCS before citing.
-* Weekly->monthly uses the mid-week date; districts' incidence uses fixed 2012 population.
-* With 48 months, the 12-month model trains on few origins in early back-test folds.
-* Outputs in `outputs/` are from the REAL data (Dec 2021 - Nov 2025). The dashboard (`app.py`) was not launched in the build sandbox (no Streamlit there).
+## Known limitations (discussed in the report)
+* Case data is published by **district (25)**, not by the 160 electoral divisions in the original proposal.
+* Population = 2012 Census, used for incidence only; not refreshed for later years.
+* Weather is taken at one point per district (approximate centroid), not area-averaged.
+* Reported counts are suspected cases notified to the Epidemiology Unit; under-reporting varies by year.
