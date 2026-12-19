@@ -17,12 +17,16 @@ def n0(x):
 
 
 # ---------------------------------------------------------------------------- front matter
+# Paste the YouTube link of the final demonstration video here once it is uploaded.
+DEMO_URL = ""
+
+
 def title_page(r, c):
     d = r.doc
     for _ in range(5):
         d.add_paragraph()
     p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = p.add_run("Forecasting Monthly Dengue Cases in Sri Lanka's Districts"); run.bold = True; run.font.size = Pt(22)
+    run = p.add_run("Forecasting Monthly Dengue Cases Dashboard in Sri Lanka's Districts"); run.bold = True; run.font.size = Pt(22)
     run.font.color.rgb = RGBColor(0x1F, 0x3A, 0x5F)
     p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = p.add_run("A surveillance, risk-tiering and forecasting dashboard,\nwith a comparative evaluation of "
@@ -36,6 +40,7 @@ def title_page(r, c):
                              ("R. M. Y. R. Rathnayaka (268485K)", 12, True),
                              ("", 11, False),
                              ("Code and system: https://github.com/RathnayakaRMYR268485K/capstoneproject", 10.5, False),
+                             ("Final demonstration video: " + (DEMO_URL or "docs/demo/Milestone3_Demo.mp4 in the repository"), 10.5, False),
                              ("Milestone 2 demo video: https://youtu.be/VRI8qsCrZmM", 10.5, False),
                              ("December 2026", 11, False)):
         p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER

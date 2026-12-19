@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 .Rhistory
 data/raw/weather_cache/
+docs/demo/build/

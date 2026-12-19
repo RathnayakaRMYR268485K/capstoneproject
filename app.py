@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 import pandas as pd, plotly.express as px, streamlit as st
 from config import PROC, OUT, GEO, DISTRICTS
 
-st.set_page_config(page_title="Sri Lanka Dengue Dashboard", layout="wide")
+st.set_page_config(page_title="Dengue Forecasting Dashboard - Sri Lanka", layout="wide")
 
 @st.cache_data
 def load():
@@ -25,7 +25,7 @@ MODEL_NAMES = {"seasonal_naive": "Seasonal naive (baseline)", "sarima": "SARIMA"
                "rf_weather": "Random Forest + weather", "gbm_weather": "Gradient boosting + weather"}
 coords = pd.DataFrame(DISTRICTS, index=["province", "lat", "lon", "pop"]).T[["lat", "lon"]].astype(float)
 
-st.title("Dengue Surveillance, Risk Analysis & Forecasting - Sri Lanka")
+st.title("Forecasting Monthly Dengue Cases Dashboard in Sri Lanka's Districts")
 sel_model = MODEL_NAMES.get(info.get("selected_model", ""), "Random Forest")
 st.caption(f"Surveillance window: {d.month.min():%b %Y} - {d.month.max():%b %Y} (48 months, district level). "
            f"Forecasts: {sel_model}, trained on 2007 onwards, with 80% intervals - estimates, not guaranteed outcomes.")

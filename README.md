@@ -1,8 +1,9 @@
-# Dengue Surveillance, Geospatial Risk Analysis & Predictive Dashboard - Sri Lanka
+# Forecasting Monthly Dengue Cases Dashboard in Sri Lanka's Districts
 Capstone CS5998 (268485K, R. M. Y. R. Rathnayaka) - **Milestone 3: Final Submission**
 
 * Final report: `docs/final_report/Final_Report_Dengue_Forecasting_Sri_Lanka.pdf` (Word source alongside)
 * Reproducibility checklist: `docs/Reproducibility_Checklist.md` (also Appendix A of the report)
+* Demonstration video (Milestone 3): `docs/demo/Milestone3_Demo.mp4`, script in `docs/demo/demo_script.md`; Milestone 2 demo: https://youtu.be/VRI8qsCrZmM
 * Milestone 2 report and demo video: `docs/Milestone2_*`, `docs/video/`
 
 ## Quick start
