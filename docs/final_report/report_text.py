@@ -18,7 +18,7 @@ def n0(x):
 
 # ---------------------------------------------------------------------------- front matter
 # Paste the YouTube link of the final demonstration video here once it is uploaded.
-DEMO_URL = ""
+DEMO_URL = "https://youtu.be/6q6WhrmIYFo"
 
 
 def title_page(r, c):

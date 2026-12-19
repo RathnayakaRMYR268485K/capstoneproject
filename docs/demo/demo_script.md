@@ -4,6 +4,7 @@ Milestone 3 final demonstration. The video `Milestone3_Demo.mp4` is generated fr
 
 * Code and system: https://github.com/RathnayakaRMYR268485K/capstoneproject
 * Final report: `docs/final_report/Final_Report_Dengue_Forecasting_Sri_Lanka.pdf`
+* Final demonstration video (YouTube): https://youtu.be/6q6WhrmIYFo
 * Milestone 2 demo video: https://youtu.be/VRI8qsCrZmM
 
 ## 1. Introduction  (0:00)

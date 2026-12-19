@@ -190,7 +190,7 @@ def write_script():
                      "`scenes.py` by `make_video.py`; the narration below is what is said in each scene. "
                      "To record in your own voice, run `python docs/demo/record_voice.py` (it shows each scene, records it and rebuilds the video), or save each scene as `build/audio/NN.wav` and run "
                      "`python docs/demo/make_video.py --keep-audio`.", "",
-                     f"* Code and system: {REPO}", f"* Final report: `{REPORT}`", f"* Milestone 2 demo video: {M2_VIDEO}", ""]
+                     f"* Code and system: {REPO}", f"* Final report: `{REPORT}`", "* Final demonstration video (YouTube): https://youtu.be/6q6WhrmIYFo", f"* Milestone 2 demo video: {M2_VIDEO}", ""]
     for i, sc in enumerate(SCENES, 1):
         wav = AUD / f"{i:02d}.wav"
         dur = wav_seconds(wav) + 1.0 if wav.exists() else 0
