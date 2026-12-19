@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 .venv/
 .Rhistory
+data/raw/weather_cache/
