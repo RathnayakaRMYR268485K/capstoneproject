@@ -1,0 +1,15 @@
+{
+  "model": "sarima",
+  "fitted_through": "2025-11-01",
+  "steps": 13,
+  "risk_thresholds_incidence_per_100k": {
+    "moderate_from": 13.24,
+    "high_from": 27.28
+  },
+  "risk_percentiles": [
+    50,
+    80
+  ],
+  "history_window": "2021-12 to 2025-11",
+  "interval_note": "80% empirical intervals from validation+test residuals, interpolated between h=1,3,6,12"
+}

@@ -9,5 +9,6 @@ python3 eda.py
 python3 eda_longterm.py
 python3 clustering.py
 python3 forecast.py          # Milestone 3 experiment, ~45 min on 12 CPU threads
+python3 forecast_2026.py     # month-by-month 2026 outlook for the dashboard
 python3 dashboard_mockup.py
 echo "Done. Launch dashboard:  cd .. && streamlit run app.py"

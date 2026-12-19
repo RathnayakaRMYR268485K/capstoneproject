@@ -40,8 +40,9 @@ Both raw inputs are committed (`data/raw/`), so step 1 and the weather download 
 | `src/eda.py`, `src/eda_longterm.py` | EDA of the 48-month window and of the full 2007-2025 history (incl. weather lag correlation) |
 | `src/clustering.py` | K-means district risk tiers (elbow + silhouette) |
 | `src/forecast.py` | Milestone 3 forecasting experiment (all models, tuning, back-tests, tests, intervals, final forecasts) |
+| `src/forecast_2026.py` | January-December 2026 monthly outlook with 80% intervals, Low/Moderate/High risk levels and 2021-25 same-month averages (`outputs/forecast_2026.csv`) |
 | `src/geo.py`, `src/dashboard_mockup.py` | District boundaries, indicative polling-division points, static mock-up |
-| `app.py` | Streamlit dashboard: risk map, trends, clusters, forecasts, model evaluation |
+| `app.py` | Streamlit dashboard: risk map, trends, clusters, forecasts, model evaluation, 2026 forecast / predictions |
 | `outputs/m3/` | Milestone 3 results (metrics, back-test predictions, DM tests, coverage, importance, run summary) |
 | `docs/final_report/` | Final report (.docx + .pdf) and the scripts that build its figures and document |
 
