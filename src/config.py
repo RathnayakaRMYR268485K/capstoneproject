@@ -8,9 +8,16 @@ FIG = OUT / "figures"
 for p in (PROC, OUT, FIG):
     p.mkdir(parents=True, exist_ok=True)
 
-N_MONTHS = 48                 # project definition: minimum 48 months
+N_MONTHS = 48                 # surveillance view (dashboard, EDA of recent period, clustering)
 HORIZONS = [1, 3, 6, 12]
 RANDOM_STATE = 42
+
+# Milestone 3 forecasting experiment: train on the full history, chronological splits by TARGET month
+#   training   : 2007-01 onwards (expanding window, refit at every origin)
+#   validation : targets 2019-12 .. 2022-11  (model selection, tuning, interval calibration)
+#   test       : targets 2022-12 .. 2025-11  (reported once, never used for any choice)
+VAL_START, VAL_END = "2019-12-01", "2022-11-01"
+TEST_START, TEST_END = "2022-12-01", "2025-11-01"
 MERGE_KALMUNAI_INTO_AMPARA = True   # Kalmunai is a health district carved out of Ampara
 
 # Canonical 25 administrative districts: (province, lat, lon, 2012-census population)
