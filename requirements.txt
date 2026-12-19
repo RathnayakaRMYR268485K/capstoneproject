@@ -1,8 +1,12 @@
-pandas>=2.0
-numpy>=1.24
-scikit-learn>=1.3
-scipy>=1.10
-matplotlib>=3.7
-statsmodels>=0.14     # optional: SARIMA candidate model
-streamlit>=1.30       # dashboard
-plotly>=5.18          # dashboard maps/charts
+# Python 3.14.6 (Windows 11). Exact versions used for the Milestone 3 results.
+numpy==2.5.1
+pandas==3.1.2
+scikit-learn==1.10.0
+scipy==1.18.1
+statsmodels==0.15.0      # SARIMA model
+joblib==1.6.0            # parallel SARIMA fits
+matplotlib==3.11.0
+requests==2.34.2         # weather download (src/fetch_weather.py)
+streamlit==1.68.0        # dashboard
+plotly==7.2.0            # dashboard maps/charts
+python-docx==1.2.0       # final report generator (docs/report/build_report.py)
